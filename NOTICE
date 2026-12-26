@@ -1,0 +1,11 @@
+qwen3.5-kazakh-mtp
+Copyright 2026 NonQuant
+
+This project builds on the following models, both released under Apache-2.0:
+
+- Qwen3.5-4B by the Qwen team, Alibaba Cloud
+  https://huggingface.co/Qwen/Qwen3.5-4B
+- Qwen3.5-4B-Kazakh by ISSAI, Nazarbayev University
+  https://huggingface.co/issai/Qwen3.5-4B-Kazakh
+
+This is an independent project, not an official ISSAI or Qwen release.
