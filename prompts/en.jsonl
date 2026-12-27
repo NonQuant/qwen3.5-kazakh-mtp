@@ -1,0 +1,100 @@
+{"id": "en-000", "category": "chat", "prompt": "Hi! I had a long day. Tell me something cheerful."}
+{"id": "en-001", "category": "explain", "prompt": "Why is the sky blue?"}
+{"id": "en-002", "category": "task", "prompt": "Write a short email asking my manager to move my vacation dates."}
+{"id": "en-003", "category": "chat", "prompt": "What can I cook tonight with rice, eggs and a few vegetables?"}
+{"id": "en-004", "category": "explain", "prompt": "Explain quantum computing in simple terms."}
+{"id": "en-005", "category": "task", "prompt": "Translate into French: \"We will meet at the library entrance tomorrow.\""}
+{"id": "en-006", "category": "chat", "prompt": "Recommend a movie for a relaxed evening."}
+{"id": "en-007", "category": "explain", "prompt": "How do vaccines work?"}
+{"id": "en-008", "category": "task", "prompt": "Write a four-line poem about the first snow."}
+{"id": "en-009", "category": "chat", "prompt": "I want to start running. How should I begin?"}
+{"id": "en-010", "category": "explain", "prompt": "What causes inflation?"}
+{"id": "en-011", "category": "task", "prompt": "Summarise in one sentence: \"A new park opened in the city yesterday. It has bike lanes, playgrounds and a small pond. Residents have already praised the lighting.\""}
+{"id": "en-012", "category": "chat", "prompt": "I keep going to bed too late. Any advice?"}
+{"id": "en-013", "category": "explain", "prompt": "What is photosynthesis and why does it matter?"}
+{"id": "en-014", "category": "task", "prompt": "Plan a three-day vegetarian menu."}
+{"id": "en-015", "category": "chat", "prompt": "What is a good gift for a friend who loves cooking?"}
+{"id": "en-016", "category": "explain", "prompt": "How does an airplane stay in the air?"}
+{"id": "en-017", "category": "task", "prompt": "Write a Python function that checks whether a string is a palindrome."}
+{"id": "en-018", "category": "chat", "prompt": "How should I spend a rainy weekend at home?"}
+{"id": "en-019", "category": "explain", "prompt": "Why did the Aral Sea shrink?"}
+{"id": "en-020", "category": "chat", "prompt": "I am nervous about a job interview tomorrow. Help me calm down."}
+{"id": "en-021", "category": "explain", "prompt": "What is the difference between a virus and a bacterium?"}
+{"id": "en-022", "category": "task", "prompt": "Suggest five names for a small bakery."}
+{"id": "en-023", "category": "chat", "prompt": "I want to learn an instrument as an adult. Which one should I try?"}
+{"id": "en-024", "category": "explain", "prompt": "How does a combustion engine work?"}
+{"id": "en-025", "category": "task", "prompt": "Write a birthday message for a coworker."}
+{"id": "en-026", "category": "chat", "prompt": "My cat wakes me up at five every morning. What can I do?"}
+{"id": "en-027", "category": "explain", "prompt": "Explain compound interest with an example."}
+{"id": "en-028", "category": "task", "prompt": "Plan a two-day trip to Almaty."}
+{"id": "en-029", "category": "chat", "prompt": "Suggest a book for a long flight."}
+{"id": "en-030", "category": "explain", "prompt": "Why do people dream?"}
+{"id": "en-031", "category": "task", "prompt": "Write a polite reply to a customer whose order was delayed."}
+{"id": "en-032", "category": "chat", "prompt": "How can I stop checking my phone all the time?"}
+{"id": "en-033", "category": "explain", "prompt": "What causes ocean tides?"}
+{"id": "en-034", "category": "task", "prompt": "Correct the errors: \"Their going too the store becouse they needs milk.\""}
+{"id": "en-035", "category": "chat", "prompt": "I had an argument with a friend. How do I reach out first?"}
+{"id": "en-036", "category": "explain", "prompt": "How does a neural network learn?"}
+{"id": "en-037", "category": "task", "prompt": "Write a notice about a lost cat."}
+{"id": "en-038", "category": "chat", "prompt": "What hobby would suit someone who sits at a desk all day?"}
+{"id": "en-039", "category": "explain", "prompt": "Why was the Silk Road important?"}
+{"id": "en-040", "category": "chat", "prompt": "How can I save money without feeling deprived?"}
+{"id": "en-041", "category": "explain", "prompt": "Why does ice float on water?"}
+{"id": "en-042", "category": "task", "prompt": "What is the price of a 180 dollar item after a 15 percent discount? Show your work."}
+{"id": "en-043", "category": "chat", "prompt": "Tell me a short funny story."}
+{"id": "en-044", "category": "explain", "prompt": "How does a search engine find results?"}
+{"id": "en-045", "category": "task", "prompt": "Write an SQL query that counts orders for each customer."}
+{"id": "en-046", "category": "chat", "prompt": "I just moved to a new city. How do I make friends?"}
+{"id": "en-047", "category": "explain", "prompt": "What is a black hole?"}
+{"id": "en-048", "category": "task", "prompt": "Make a packing list for a week-long business trip."}
+{"id": "en-049", "category": "chat", "prompt": "Which houseplants are hard to kill?"}
+{"id": "en-050", "category": "explain", "prompt": "Why do leaves change colour in autumn?"}
+{"id": "en-051", "category": "task", "prompt": "Write a very short story about a hedgehog."}
+{"id": "en-052", "category": "chat", "prompt": "My back hurts after working at a desk. What should I change?"}
+{"id": "en-053", "category": "explain", "prompt": "How does public-key encryption work?"}
+{"id": "en-054", "category": "task", "prompt": "Write an invitation to a residents' meeting."}
+{"id": "en-055", "category": "chat", "prompt": "How can I make my morning routine less stressful?"}
+{"id": "en-056", "category": "explain", "prompt": "What is a blockchain?"}
+{"id": "en-057", "category": "task", "prompt": "Create a slogan for a bicycle shop."}
+{"id": "en-058", "category": "chat", "prompt": "My child refuses to eat vegetables. Any ideas?"}
+{"id": "en-059", "category": "explain", "prompt": "How does a refrigerator keep food cold?"}
+{"id": "en-060", "category": "chat", "prompt": "What should I pack for my first mountain hike?"}
+{"id": "en-061", "category": "explain", "prompt": "Why is sleep important for memory?"}
+{"id": "en-062", "category": "task", "prompt": "Make a one-week study timetable before an exam."}
+{"id": "en-063", "category": "chat", "prompt": "How do I politely decline lending money to a friend?"}
+{"id": "en-064", "category": "explain", "prompt": "What is the difference between stocks and bonds?"}
+{"id": "en-065", "category": "task", "prompt": "Write a dialogue between a shopper and a market seller."}
+{"id": "en-066", "category": "chat", "prompt": "How can I get back into the habit of reading?"}
+{"id": "en-067", "category": "explain", "prompt": "What causes earthquakes?"}
+{"id": "en-068", "category": "task", "prompt": "Rewrite formally: \"Send me that report quick, it's urgent.\""}
+{"id": "en-069", "category": "chat", "prompt": "Tell me an interesting fact about the ocean."}
+{"id": "en-070", "category": "explain", "prompt": "How does GPS know where you are?"}
+{"id": "en-071", "category": "task", "prompt": "Give three arguments for and three against remote work."}
+{"id": "en-072", "category": "chat", "prompt": "The office is noisy and I cannot focus. What helps?"}
+{"id": "en-073", "category": "explain", "prompt": "What is the greenhouse effect?"}
+{"id": "en-074", "category": "task", "prompt": "Write the \"About me\" section of a junior programmer's resume."}
+{"id": "en-075", "category": "chat", "prompt": "I want to get a dog but I live in a small flat. What should I consider?"}
+{"id": "en-076", "category": "explain", "prompt": "How does the immune system fight infection?"}
+{"id": "en-077", "category": "task", "prompt": "Find the mean of 7, 15, 22 and 36 and explain the steps."}
+{"id": "en-078", "category": "chat", "prompt": "How can I remember to drink more water?"}
+{"id": "en-079", "category": "explain", "prompt": "Why is seawater salty?"}
+{"id": "en-080", "category": "chat", "prompt": "I just got promoted! Celebrate with me."}
+{"id": "en-081", "category": "explain", "prompt": "What is recursion in programming?"}
+{"id": "en-082", "category": "task", "prompt": "Write instructions for brewing a good cup of tea."}
+{"id": "en-083", "category": "chat", "prompt": "How can I stop putting things off until the last minute?"}
+{"id": "en-084", "category": "explain", "prompt": "How do noise-cancelling headphones work?"}
+{"id": "en-085", "category": "task", "prompt": "Write five interview questions for a teacher."}
+{"id": "en-086", "category": "chat", "prompt": "What are some easy ways to keep a kitchen clean?"}
+{"id": "en-087", "category": "explain", "prompt": "Why does the Moon have phases?"}
+{"id": "en-088", "category": "task", "prompt": "Write a social media post about a neighbourhood clean-up day."}
+{"id": "en-089", "category": "chat", "prompt": "I feel a bit lonely lately. What could I do?"}
+{"id": "en-090", "category": "explain", "prompt": "How does a solid-state drive store data?"}
+{"id": "en-091", "category": "task", "prompt": "Continue the story: \"When the train stopped in the middle of the steppe, nobody knew why.\""}
+{"id": "en-092", "category": "chat", "prompt": "How can I get better at public speaking?"}
+{"id": "en-093", "category": "explain", "prompt": "What is gross domestic product?"}
+{"id": "en-094", "category": "task", "prompt": "Write JavaScript that removes duplicates from an array."}
+{"id": "en-095", "category": "chat", "prompt": "What is a nice way to thank a colleague?"}
+{"id": "en-096", "category": "explain", "prompt": "Why does water boil at a lower temperature in the mountains?"}
+{"id": "en-097", "category": "task", "prompt": "Draft a short announcement for a new gym."}
+{"id": "en-098", "category": "chat", "prompt": "How do I pack a suitcase efficiently?"}
+{"id": "en-099", "category": "explain", "prompt": "What does an operating system do?"}
