@@ -151,6 +151,9 @@ def append_row(path, row):
         if new:
             writer.writeheader()
         writer.writerow(row)
+        # The GPU machine can lose power mid-run, so get each row onto disk.
+        stream.flush()
+        os.fsync(stream.fileno())
 
 
 def aggregate(raw_path, out_path):
