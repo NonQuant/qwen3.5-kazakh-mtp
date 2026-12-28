@@ -1,7 +1,7 @@
 # Day 1 baselines (partial)
 
-Measured on an RTX 3090 (rage), vLLM 0.36.0, one pass per cell at concurrency 32 on all prompts
-(kk 200, ru 100, en 100). Raw rows are in `baselines_raw.csv`, the summary in `baselines.csv`.
+The files in `rtx3090/` were measured on an RTX 3090 (rage), vLLM 0.36.0, one pass per cell at concurrency 32 on all prompts
+(kk 200, ru 100, en 100). Raw rows are in `rtx3090/baselines_raw.csv`, the summary in `rtx3090/baselines.csv`.
 
 ## Missing
 

@@ -9,6 +9,6 @@ data/
 checkpoints/
 wandb/
 *.safetensors
-results/logs/
-results/run.log
-results/gpu_log.csv
+results/**/logs/
+results/**/*.log
+results/**/gpu_log.csv
