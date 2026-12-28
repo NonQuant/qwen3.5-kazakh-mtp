@@ -29,6 +29,8 @@ from kazakh_mtp import bench  # noqa: E402
 
 BASE = "Qwen/Qwen3.5-4B"
 KAZAKH = "issai/Qwen3.5-4B-Kazakh"
+# Made by 02_transplant.py. Relative to the repo root.
+TRANSPLANT = "checkpoints/kazakh-transplant"
 
 
 def mtp(tokens):
@@ -53,6 +55,7 @@ CONFIGS = {
     "kazakh-ngram1": (KAZAKH, ngram(1)),
     "kazakh-ngram2": (KAZAKH, ngram(2)),
     "kazakh-ngram3": (KAZAKH, ngram(3)),
+    "kazakh-mtp2": (TRANSPLANT, mtp(2)),
 }
 LANGUAGES = ("kk", "ru", "en")
 KEY = ("suite", "config", "language", "thinking", "sampling", "concurrency", "repeat")
