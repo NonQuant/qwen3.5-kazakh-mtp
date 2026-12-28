@@ -47,8 +47,14 @@ for that reason.
 
 `rtx5090/greedy_divergence.csv` records the first differing token of each pair. There the two best candidates are at
 most 0.25 apart in logprob (median 0.125, against 2.4 to 2.9 over all tokens). So outputs split at near ties, which
-points to numerical noise and not to a wrong model state. The plan's "100% token-identical" criterion cannot be met
-this way with vLLM as configured here.
+points to numerical noise and not to a wrong model state.
+
+Two attempted fixes (vLLM 0.36.0, on the Z890):
+
+- `--dtype float32`: the server does not start. The fused norm kernel for this model accepts 16-bit only.
+- `VLLM_BATCH_INVARIANT=1`: without speculation, `base` batched matched one at a time on 60/60 (21/60 before).
+  With speculation the server refuses to start: it "does not support speculative decoding or ReplaySSM with
+  GDN_ATTN layers". So the plan's "100% token-identical with and without MTP" cannot be met in this vLLM version.
 
 ## Not measured
 

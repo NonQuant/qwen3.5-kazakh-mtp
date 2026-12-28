@@ -68,7 +68,7 @@ TIMED = (
 
 
 class Server:
-    def __init__(self, model, spec, port, log_path):
+    def __init__(self, model, spec, port, log_path, extra=()):
         self.url = f"http://127.0.0.1:{port}"
         command = [
             "vllm", "serve", model,
@@ -80,6 +80,7 @@ class Server:
         ]
         if spec:
             command += ["--speculative-config", json.dumps(spec)]
+        command += extra
         self.command = command
         self.log_path = log_path
 

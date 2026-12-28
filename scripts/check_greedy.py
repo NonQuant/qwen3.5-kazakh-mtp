@@ -29,6 +29,10 @@ def main(argv=None):
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--out", type=Path, default=ROOT / "results")
+    parser.add_argument(
+        "--serve-args", nargs=argparse.REMAINDER, default=[],
+        help="everything after this is passed to vllm serve",
+    )
     args = parser.parse_args(argv)
     logs = args.out / "logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -41,7 +45,7 @@ def main(argv=None):
     texts = {}
     for config in (name for pair in PAIRS for name in pair):
         model, spec = runner.CONFIGS[config]
-        with runner.Server(model, spec, args.port, logs / f"greedy_{config}.log") as server:
+        with runner.Server(model, spec, args.port, logs / f"greedy_{config}.log", args.serve_args) as server:
             for run, concurrency in RUNS:
                 _, results = bench.run_cell(
                     server.url, model, prompts, thinking=False, sampling="greedy",
