@@ -166,7 +166,7 @@ def aggregate(raw_path, out_path):
         merged = {k: v for k, v in rows[0].items() if k != "repeat"}
         merged["repeats"] = len(rows)
         for column in rows[0]:
-            if column in KEY or column == "model":
+            if column in KEY or column in ("model", "gpu"):
                 continue
             values = [float(r[column]) for r in rows if r[column] != ""]
             merged[column] = round(statistics.median(values), 3) if values else ""
@@ -225,6 +225,10 @@ def main(argv=None):
             texts = [item["prompt"] for item in items]
             per_word[model, lang] = round(bench.tokens_per_word(tokenizer, texts), 3)
 
+    gpu = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], text=True
+    ).strip()
+
     failed = []
     for config in args.configs:
         done = {tuple(row[k] for k in KEY) for row in read_rows(raw)}
@@ -249,7 +253,7 @@ def main(argv=None):
                         concurrency=concurrency, max_tokens=args.max_tokens,
                     )
                     append_row(raw, {
-                        **dict(zip(KEY, cell)), "model": model, **row,
+                        **dict(zip(KEY, cell)), "model": model, "gpu": gpu, **row,
                         "prompt_tokens_per_word": per_word[model, language],
                     })
                     if suite == "accept":
