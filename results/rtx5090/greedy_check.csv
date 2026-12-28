@@ -1,0 +1,11 @@
+difference,a,b,identical,prompts
+rerun,base/single,base/again,60,60
+batching,base/single,base/batched,21,60
+rerun,base-mtp2/single,base-mtp2/again,60,60
+batching,base-mtp2/single,base-mtp2/batched,9,60
+speculation,base/single,base-mtp2/single,15,60
+rerun,kazakh/single,kazakh/again,60,60
+batching,kazakh/single,kazakh/batched,10,60
+rerun,kazakh-ngram2/single,kazakh-ngram2/again,60,60
+batching,kazakh-ngram2/single,kazakh-ngram2/batched,13,60
+speculation,kazakh/single,kazakh-ngram2/single,8,60

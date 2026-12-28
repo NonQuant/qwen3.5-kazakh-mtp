@@ -1,0 +1,7 @@
+suite,config,language,thinking,sampling,concurrency,repeat,model,gpu,requests,output_tokens,wall_s,throughput_tok_s,decode_tok_s_per_user,ttft_p50_ms,ttft_p99_ms,itl_p50_ms,itl_p99_ms,tpot_p50_ms,truncated_share,draft_tokens,accepted_tokens,acceptance_rate_pct,mean_acceptance_length,prompt_tokens_per_word
+speed,kazakh,kk,on,default,4,1,issai/Qwen3.5-4B-Kazakh,NVIDIA GeForce RTX 5090,64,122125,212.03,575.98,148.81,21.28,25.56,6.72,7.0,6.72,0.562,0,0,,,1.738
+speed,kazakh,kk,on,default,4,2,issai/Qwen3.5-4B-Kazakh,NVIDIA GeForce RTX 5090,64,121486,206.17,589.24,148.65,21.33,25.05,6.72,6.97,6.73,0.547,0,0,,,1.738
+speed,kazakh,kk,on,default,4,3,issai/Qwen3.5-4B-Kazakh,NVIDIA GeForce RTX 5090,64,121840,211.03,577.37,148.79,21.33,25.53,6.72,6.95,6.72,0.547,0,0,,,1.738
+speed,base-mtp2,ru,off,default,4,1,Qwen/Qwen3.5-4B,NVIDIA GeForce RTX 5090,64,29399,37.97,774.18,204.5,29.59,30.37,9.74,10.28,4.89,0.734,29844,14459,48.45,1.969,1.893
+speed,base-mtp2,ru,off,default,4,2,Qwen/Qwen3.5-4B,NVIDIA GeForce RTX 5090,64,29580,38.11,776.12,203.71,29.59,30.38,9.74,10.29,4.91,0.781,29880,14630,48.96,1.979,1.893
+speed,base-mtp2,ru,off,default,4,3,Qwen/Qwen3.5-4B,NVIDIA GeForce RTX 5090,64,29399,38.0,773.6,204.33,29.56,30.31,9.75,10.27,4.89,0.734,29844,14459,48.45,1.969,1.893

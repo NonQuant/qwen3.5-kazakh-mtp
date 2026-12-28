@@ -1,24 +1,55 @@
-# Day 1 baselines (partial)
+# Day 1 baselines
 
-The files in `rtx3090/` were measured on an RTX 3090 (rage), vLLM 0.36.0, one pass per cell at concurrency 32 on all prompts
-(kk 200, ru 100, en 100). Raw rows are in `rtx3090/baselines_raw.csv`, the summary in `rtx3090/baselines.csv`.
+The baseline set is in `rtx5090/`: RTX 5090, vLLM 0.36.0, `baselines.csv` (summary) and `baselines_raw.csv` (every run).
+`rtx3090/` holds an earlier partial run on another GPU. Do not mix speed numbers from the two.
 
-## Missing
+Two suites:
 
-- The whole `speed` suite (concurrency 1 / 4 / 16 / 32, 3 repeats). The "reruns agree within 5%" check has not been run.
-- One cell: `kazakh-ngram3`, English, thinking on.
-- Throughput in these CSVs is a single run at concurrency 32. Do not compare it with numbers from another GPU.
+- `accept`: every prompt once (kk 200, ru 100, en 100) at concurrency 32. Use it for acceptance. Greedy was run for the
+  four main configs only.
+- `speed`: concurrency 1 / 4 / 16 / 32 with 8 / 16 / 32 / 64 prompts, 3 repeats, default sampling, for
+  `base`, `base-mtp2`, `kazakh`, `kazakh-ngram2`.
 
-## Open before Day 2
+## Mean acceptance length, default sampling (thinking off / on)
 
-With greedy sampling, few outputs are identical with and without speculation (0 to 11 per language and mode).
-It is not known whether speculation or batching at concurrency 32 causes this. Run the same greedy
-config twice at concurrency 1 to tell them apart before writing the exactness test.
+| config | kk | ru | en |
+|---|---|---|---|
+| base-mtp1 | 1.60 / 1.70 | 1.63 / 1.70 | 1.69 / 1.72 |
+| base-mtp2 | 1.91 / 2.14 | 1.98 / 2.15 | 2.08 / 2.18 |
+| base-mtp3 | 2.03 / 2.41 | 2.15 / 2.42 | 2.33 / 2.46 |
+| kazakh-ngram1 | 1.05 / 1.12 | 1.05 / 1.11 | 1.04 / 1.11 |
+| kazakh-ngram2 | 1.08 / 1.17 | 1.06 / 1.16 | 1.05 / 1.14 |
+| kazakh-ngram3 | 1.08 / 1.19 | 1.07 / 1.18 | 1.06 / 1.16 |
 
-## Next, on the next GPU
+## Single-user speed-up from speculation with 2 draft tokens (thinking off / on)
 
-Copy the repo without `results/*.csv` (the runner skips cells already listed there), or pass `--out` a new folder:
+| pair | kk | ru | en |
+|---|---|---|---|
+| base-mtp2 over base | 1.28 / 1.45 | 1.37 / 1.43 | 1.46 / 1.46 |
+| kazakh-ngram2 over kazakh | 1.00 / 1.09 | 0.98 / 1.04 | 0.94 / 1.05 |
 
-```bash
-.venv/bin/python scripts/01_bench.py --suites speed --sampling default --configs base base-mtp2 kazakh kazakh-ngram2 --out results/speed-5090
-```
+## Reruns within 5%
+
+94 of 96 speed cells are within 5%. The other two were `kazakh` kk thinking on (8.1%) and `base-mtp2` ru thinking off
+(5.04%), both at concurrency 4 with 16 prompts. Re-timed with 64 prompts they agree within 2.1% and 0.25% (`rtx5090/rerun/`).
+
+With so few prompts, throughput above concurrency 1 includes the time the batch spends draining, and it rises with
+more prompts. Compare throughput only between cells with the same `requests` value. The rerun rows are kept separate
+for that reason.
+
+## Greedy outputs are not identical
+
+`rtx5090/greedy_check.csv`, 60 prompts, thinking off, 256 tokens:
+
+- The same config rerun one request at a time: 60/60 identical.
+- Batched 32 at a time against one at a time: 9 to 21 of 60 identical.
+- Speculation against none, one at a time: 15/60 (MTP), 8/60 (n-gram).
+
+`rtx5090/greedy_divergence.csv` records the first differing token of each pair. There the two best candidates are at
+most 0.25 apart in logprob (median 0.125, against 2.4 to 2.9 over all tokens). So outputs split at near ties, which
+points to numerical noise and not to a wrong model state. The plan's "100% token-identical" criterion cannot be met
+this way with vLLM as configured here.
+
+## Not measured
+
+- Greedy sampling in the `speed` suite, and for 1 and 3 draft tokens.
