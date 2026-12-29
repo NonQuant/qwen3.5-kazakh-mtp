@@ -59,3 +59,46 @@ Two attempted fixes (vLLM 0.36.0, on the Z890):
 ## Not measured
 
 - Greedy sampling in the `speed` suite, and for 1 and 3 draft tokens.
+
+## Day 2: the original head on the Kazakh model
+
+`scripts/02_transplant.py` copies the 15 `mtp.*` tensors of Qwen3.5-4B into the Kazakh model (`kazakh-mtp2`),
+untrained. Same machine and vLLM as Day 1. The `kazakh` speed cells it is compared with are the Day 1 ones.
+
+### Mean acceptance length, 2 draft tokens, default sampling (thinking off / on)
+
+| config | kk | ru | en |
+|---|---|---|---|
+| kazakh-mtp2 | 1.33 / 1.77 | 1.65 / 1.91 | 2.01 / 2.05 |
+
+With greedy sampling: kk 1.41 / 2.04, ru 1.79 / 2.18, en 2.17 / 2.32.
+
+### Single-user speed-up over `kazakh` (thinking off / on)
+
+| pair | kk | ru | en |
+|---|---|---|---|
+| kazakh-mtp2 over kazakh | 0.92 / 1.26 | 1.14 / 1.30 | 1.36 / 1.37 |
+
+### Exactness
+
+`tests/test_exactness.py`, `rtx5090/exactness.csv`: 400 prompts, thinking off and on, at most 512 tokens, one request
+at a time. 38 of 800 outputs were identical, 761 first differed at a near tie and **1 failed**: `en-047`, thinking
+off, token 41, gap 0.25 without speculation and 0.375 with it. The limit is 0.25, so the test does not pass yet.
+
+### KazMMLU
+
+`scripts/03_kazmmlu.py`, `rtx5090/kazmmlu.csv`: up to 200 random test questions per subject (6,910), thinking off,
+at most 512 tokens. "Changed" counts questions whose parsed answer differs from the first run without speculation.
+
+| sampling | run | accuracy | changed | right to wrong | wrong to right |
+|---|---|---|---|---|---|
+| greedy | without speculation | 66.74 | | | |
+| greedy | without speculation, again | 66.51 | 755 | 229 | 213 |
+| greedy | with speculation | 66.35 | 818 | 267 | 240 |
+| default | without speculation | 63.20 | | | |
+| default | without speculation, again | 63.24 | 2087 | 694 | 697 |
+| default | with speculation | 63.63 | 1914 | 599 | 629 |
+
+Speculation moves accuracy about as much as running twice without it. 11 to 14% of answers had no final letter,
+nearly all because they hit the 512-token limit, and count as wrong. So the accuracies are only for comparing the
+runs with each other, not for comparing with published KazMMLU scores.
