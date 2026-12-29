@@ -85,6 +85,10 @@ With greedy sampling: kk 1.41 / 2.04, ru 1.79 / 2.18, en 2.17 / 2.32.
 at a time. 38 of 800 outputs were identical, 761 first differed at a near tie and **1 failed**: `en-047`, thinking
 off, token 41, gap 0.25 without speculation and 0.375 with it. The limit is 0.25, so the test does not pass yet.
 
+The same test on original Qwen3.5-4B with its own head (`rtx5090/control/exactness.csv`): 70 identical,
+729 near ties and 1 failed (`kk-091`, token 61, gap 0.0 without speculation and 0.375 with it). So the failure
+also happens without the transplant. Both failures have a gap of at most 0.25 in the run without speculation.
+
 ### KazMMLU
 
 `scripts/03_kazmmlu.py`, `rtx5090/kazmmlu.csv`: up to 200 random test questions per subject (6,910), thinking off,
