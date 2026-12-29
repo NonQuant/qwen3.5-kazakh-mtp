@@ -203,3 +203,4 @@ speed,kazakh-mtp2,en,on,default,1,checkpoints/kazakh-transplant,NVIDIA GeForce R
 speed,kazakh-mtp2,en,on,default,4,checkpoints/kazakh-transplant,NVIDIA GeForce RTX 5090,16.0,29369.0,41.14,708.05,198.31,31.45,32.48,10.43,10.82,5.04,0.5,28836.0,15036.0,52.98,2.06,1.213,3,2.14
 speed,kazakh-mtp2,en,on,default,16,checkpoints/kazakh-transplant,NVIDIA GeForce RTX 5090,32.0,56618.0,23.47,2412.18,180.68,38.18,45.19,11.35,12.5,5.53,0.438,54892.0,29124.0,53.06,2.061,1.213,3,1.42
 speed,kazakh-mtp2,en,on,default,32,checkpoints/kazakh-transplant,NVIDIA GeForce RTX 5090,64.0,113063.0,30.99,3648.8,134.86,51.8,63.11,15.37,17.3,7.42,0.406,110518.0,57797.0,52.3,2.046,1.213,3,0.35
+accept,base-mtp1,en,off,greedy,32,Qwen/Qwen3.5-4B,NVIDIA GeForce RTX 5090,100.0,42344.0,9.31,4547.44,163.13,37.06,67.47,10.87,13.36,6.13,0.62,23695.0,18598.0,78.49,1.785,1.215,1,
