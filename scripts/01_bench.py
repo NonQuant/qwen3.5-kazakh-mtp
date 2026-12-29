@@ -31,6 +31,8 @@ BASE = "Qwen/Qwen3.5-4B"
 KAZAKH = "issai/Qwen3.5-4B-Kazakh"
 # Made by 02_transplant.py. Relative to the repo root.
 TRANSPLANT = "checkpoints/kazakh-transplant"
+# Made by 05_export.py.
+TRAINED = "checkpoints/kazakh-mtp"
 
 
 def mtp(tokens):
@@ -56,6 +58,7 @@ CONFIGS = {
     "kazakh-ngram2": (KAZAKH, ngram(2)),
     "kazakh-ngram3": (KAZAKH, ngram(3)),
     "kazakh-mtp2": (TRANSPLANT, mtp(2)),
+    "kazakh-trained-mtp2": (TRAINED, mtp(2)),
 }
 LANGUAGES = ("kk", "ru", "en")
 KEY = ("suite", "config", "language", "thinking", "sampling", "concurrency", "repeat")
