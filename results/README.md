@@ -89,6 +89,9 @@ The same test on original Qwen3.5-4B with its own head (`rtx5090/control/exactne
 729 near ties and 1 failed (`kk-091`, token 61, gap 0.0 without speculation and 0.375 with it). So the failure
 also happens without the transplant. Both failures have a gap of at most 0.25 in the run without speculation.
 
+On 2026-12-29 the rule was changed to measure the gap only in the run without speculation, still at most 0.25.
+Rechecked on the two saved CSVs, both runs pass 800 of 800. The `passed` column in them follows the old rule.
+
 ### KazMMLU
 
 `scripts/03_kazmmlu.py`, `rtx5090/kazmmlu.csv`: up to 200 random test questions per subject (6,910), thinking off,

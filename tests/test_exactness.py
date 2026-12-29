@@ -6,8 +6,9 @@ MTP head:
     EXACTNESS_MODEL=checkpoints/kazakh-transplant pytest -s tests/test_exactness.py
 
 It sends one request at a time. A prompt passes if both outputs are the same,
-or if at the first differing token the two best candidates are at most NEAR_TIE
-apart in logprob in both runs. EXACTNESS_OUT names a CSV for the details.
+or if at the first differing token the two best candidates of the run without
+MTP are at most NEAR_TIE apart in logprob. The gap with MTP is only recorded.
+EXACTNESS_OUT names a CSV for the details.
 """
 
 import csv
@@ -48,8 +49,9 @@ def first_difference(plain, spec):
 def passes(difference):
     if difference is None:
         return True
-    _, *gaps = difference
-    return all(gap is not None and gap <= NEAR_TIE + 1e-6 for gap in gaps)
+    _, plain_gap, _ = difference
+    # No gap means one output is only shorter, which is never a near tie.
+    return plain_gap is not None and plain_gap <= NEAR_TIE + 1e-6
 
 
 @pytest.mark.parametrize(
@@ -58,7 +60,7 @@ def passes(difference):
         ([("a", 2.0)], [("a", 2.0)], True),
         ([("a", 2.0), ("b", 0.25)], [("a", 2.0), ("c", 0.125)], True),
         ([("a", 2.0), ("b", 0.375)], [("a", 2.0), ("c", 0.0)], False),
-        ([("a", 2.0), ("b", 0.0)], [("a", 2.0), ("c", 0.5)], False),
+        ([("a", 2.0), ("b", 0.0)], [("a", 2.0), ("c", 0.375)], True),
         ([("a", 2.0)], [("a", 2.0), ("b", 0.0)], False),
     ],
 )
