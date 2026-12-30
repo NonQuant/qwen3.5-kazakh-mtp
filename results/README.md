@@ -163,6 +163,7 @@ The target is within 10% of original Qwen on English: 1.87 / 1.96. Kazakh with t
 
 The Kazakh target is 1.3x. Thinking off is 1.2996, on the line, and was timed on 8 prompts whose acceptance length
 (1.85) is above that of all 200 (1.76).
+On all 200 prompts it is 1.21, so this head misses the target (see the re-timing below).
 
 ### Kazakh speed-up by number of users (thinking off / on), trained head
 
@@ -198,3 +199,69 @@ about 42% of the time, against 51% for original Qwen. The first guess is 54% aga
 | default | without speculation | 63.46 | |
 | default | without speculation, again | 63.17 | 2017 |
 | default | with speculation | 63.55 | 1950 |
+
+## Second guess trained
+
+vLLM makes the second guess by running the head once more on its own first guess. Day 4 trained only the first.
+`04_train_mtp.py --second-weight 0.5` trains both, starting from the Day 4 head (`--init`), 2 more epochs.
+Config name `kazakh-two-mtp2`, checks run with `run_day4.sh` as on Day 4, results in `rtx5090/second-guess/`.
+The two-guess copy of the head matches vLLM on original Qwen: 64.4% against 64.5% acceptance.
+
+Top-1 agreement with the main model on held-out text (kk / ru / en):
+
+| | first guess | second guess |
+|---|---|---|
+| Day 4 head | 78.2 / 78.5 / 76.1% | 61.8 / 59.7 / 58.2% |
+| two guesses trained | 78.6 / 78.6 / 75.7% | 72.0 / 71.0 / 65.2% |
+
+### Mean acceptance length, 2 draft tokens, default sampling (thinking off / on)
+
+| config | kk | ru | en |
+|---|---|---|---|
+| Day 4 head | 1.76 / 2.01 | 1.92 / 2.04 | 1.99 / 2.05 |
+| two guesses trained | 1.81 / 2.06 | 1.99 / 2.09 | 2.04 / 2.08 |
+| original Qwen with its own head | 1.91 / 2.14 | 1.98 / 2.15 | 2.08 / 2.18 |
+
+With greedy sampling: kk 2.05 / 2.43, ru 2.18 / 2.41, en 2.20 / 2.38.
+
+Kazakh with thinking off still misses the 1.87 target. From the 1 and 2 token runs (`kazakh-two-mtp1`), with
+thinking off the second guess is now accepted after an accepted first one about 51% of the time (Day 4 head 42%,
+original Qwen 52%). The first guess did not move: 54% against 60% for original Qwen.
+
+### Single-user speed-up over `kazakh`
+
+The `speed` suite times one user on 8 prompts, too few to judge a 1.3x target. Kazakh with thinking off was
+re-timed on all 200 prompts, one run each (`rtx5090/one-user/`):
+
+| head | tokens per second | speed-up |
+|---|---|---|
+| no speculation | 166.1 | |
+| Day 4 head | 201.5 | 1.21 |
+| two guesses trained | 207.4 | 1.25 |
+
+Both miss 1.3x. The other one-user figures, here and above, are still from 8 prompts.
+
+`speed` suite, two guesses trained (thinking off / on):
+
+| | kk | ru | en |
+|---|---|---|---|
+| one user | 1.22 / 1.36 | 1.34 / 1.36 | 1.38 / 1.40 |
+
+| Kazakh, users | 1 | 4 | 16 | 32 |
+|---|---|---|---|---|
+| speed-up | 1.22 / 1.36 | 1.22 / 1.38 | 1.36 / 1.43 | 1.10 / 1.10 |
+
+### Exactness and KazMMLU
+
+`rtx5090/second-guess/exactness.csv`: 800 of 800 pass (38 identical, 762 near ties).
+
+`rtx5090/second-guess/kazmmlu.csv`, answers changed against the first run without speculation:
+
+| sampling | run | accuracy | changed |
+|---|---|---|---|
+| greedy | without speculation | 67.40 | |
+| greedy | without speculation, again | 66.50 | 755 |
+| greedy | with speculation | 66.64 | 778 |
+| default | without speculation | 63.01 | |
+| default | without speculation, again | 62.82 | 2042 |
+| default | with speculation | 63.17 | 1946 |

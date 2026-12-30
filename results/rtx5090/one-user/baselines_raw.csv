@@ -1,0 +1,4 @@
+suite,config,language,thinking,sampling,concurrency,repeat,model,gpu,requests,output_tokens,wall_s,throughput_tok_s,decode_tok_s_per_user,ttft_p50_ms,ttft_p99_ms,itl_p50_ms,itl_p99_ms,tpot_p50_ms,truncated_share,draft_tokens,accepted_tokens,acceptance_rate_pct,mean_acceptance_length,prompt_tokens_per_word
+speed,kazakh,kk,off,default,1,1,issai/Qwen3.5-4B-Kazakh,NVIDIA GeForce RTX 5090,200,83742,504.25,166.07,166.65,13.48,14.73,6.0,6.14,6.0,0.595,0,0,,,1.738
+speed,kazakh-trained-mtp2,kk,off,default,1,1,checkpoints/kazakh-mtp,NVIDIA GeForce RTX 5090,200,84721,420.52,201.47,201.32,17.03,18.01,8.71,8.94,4.97,0.595,95826,36757,38.36,1.767,1.738
+speed,kazakh-two-mtp2,kk,off,default,1,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,200,87201,420.46,207.39,207.84,17.18,18.1,8.71,9.05,4.81,0.645,95804,39252,40.97,1.819,1.738
