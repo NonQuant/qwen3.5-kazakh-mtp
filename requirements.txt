@@ -1,0 +1,12 @@
+# The versions the results were measured with (Python 3.12, Ubuntu 24.04).
+# Install with: uv pip install --torch-backend=auto -r requirements.txt
+vllm==0.36.0
+torch==2.14.0
+transformers==5.27.1
+datasets==5.2.0
+safetensors==0.8.0
+huggingface_hub==2.8.0
+aiohttp==3.14.5
+numpy==2.4.6
+matplotlib==3.9.2
+pytest==9.2.0

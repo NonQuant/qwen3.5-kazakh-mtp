@@ -64,6 +64,7 @@ CONFIGS = {
     "kazakh-trained-mtp2": (TRAINED, mtp(2)),
     "kazakh-two-mtp1": (TRAINED_TWO, mtp(1)),
     "kazakh-two-mtp2": (TRAINED_TWO, mtp(2)),
+    "kazakh-two-mtp3": (TRAINED_TWO, mtp(3)),
 }
 LANGUAGES = ("kk", "ru", "en")
 KEY = ("suite", "config", "language", "thinking", "sampling", "concurrency", "repeat")
