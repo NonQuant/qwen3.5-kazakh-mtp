@@ -33,6 +33,8 @@ KAZAKH = "issai/Qwen3.5-4B-Kazakh"
 TRANSPLANT = "checkpoints/kazakh-transplant"
 # Made by 05_export.py.
 TRAINED = "checkpoints/kazakh-mtp"
+# The same, with the second guess trained.
+TRAINED_TWO = "checkpoints/kazakh-mtp-two"
 
 
 def mtp(tokens):
@@ -60,6 +62,8 @@ CONFIGS = {
     "kazakh-mtp2": (TRANSPLANT, mtp(2)),
     "kazakh-trained-mtp1": (TRAINED, mtp(1)),
     "kazakh-trained-mtp2": (TRAINED, mtp(2)),
+    "kazakh-two-mtp1": (TRAINED_TWO, mtp(1)),
+    "kazakh-two-mtp2": (TRAINED_TWO, mtp(2)),
 }
 LANGUAGES = ("kk", "ru", "en")
 KEY = ("suite", "config", "language", "thinking", "sampling", "concurrency", "repeat")

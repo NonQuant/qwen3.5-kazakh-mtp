@@ -3,6 +3,7 @@
 
 The loss is the KL from the main model's distribution for token t+2 to the
 head's, on generated tokens. The head starts from the transplanted weights.
+With --second-weight above 0 the second guess, for token t+3, is trained too.
 """
 
 import argparse
@@ -65,28 +66,41 @@ def collate(batch, device):
     return ids.to(device), mask.to(device)
 
 
-def step(main, head, batch, device):
+def step(main, head, batch, device, second=False):
+    """One (summed KL, agreeing positions, positions) for each guess."""
     ids, mask = collate(batch, device)
     weight = main.embed_tokens.weight
     with torch.autocast("cuda", dtype=torch.bfloat16):
         with torch.no_grad():
             hidden = main(input_ids=ids, use_cache=False).last_hidden_state
-        drafted = head(hidden[:, :-1], main.embed_tokens(ids[:, 1:]))
-        return distill(drafted, hidden, weight, mask)
+        next_embeds = main.embed_tokens(ids[:, 1:])
+        if not second:
+            drafted = head(hidden[:, :-1], next_embeds)
+            return [distill(drafted, hidden, weight, mask)]
+        # The token after next is the one an accepted first guess would be.
+        after = F.pad(ids[:, 2:], (0, 1))
+        one, two = head.two_guesses(
+            hidden[:, :-1], next_embeds, main.embed_tokens(after)
+        )
+        return [
+            distill(one, hidden, weight, mask),
+            distill(two, hidden[:, 1:], weight, mask[:, :-1] & mask[:, 1:]),
+        ]
 
 
 @torch.no_grad()
-def evaluate(main, head, held_out, device):
-    """Top-1 agreement with the main model, per language."""
-    out = {}
+def evaluate(main, head, held_out, device, second=False):
+    """Top-1 agreement with the main model, per guess and language."""
+    out = [{} for _ in range(1 + second)]
     for language, batches in held_out.items():
-        agree = total = 0
+        sums = [[0, 0] for _ in out]
         for batch in batches:
-            _, same, count = step(main, head, batch, device)
-            agree += same
-            total += count
-        out[language] = round(agree / total, 4)
-    return out
+            for total, (_, same, count) in zip(sums, step(main, head, batch, device, second)):
+                total[0] += same
+                total[1] += count
+        for guess, (agree, count) in zip(out, sums):
+            guess[language] = round(agree / count, 4)
+    return dict(zip(("agreement", "agreement_second"), out))
 
 
 def save(head, path):
@@ -103,7 +117,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", default=str(ROOT / "checkpoints" / "kazakh-transplant"))
     parser.add_argument("--data", type=Path, default=ROOT / "data")
+    parser.add_argument("--init", help="checkpoint to take the head from, default: --model")
     parser.add_argument("--out", type=Path, default=ROOT / "checkpoints" / "head")
+    parser.add_argument("--second-weight", type=float, default=0.0,
+                        help="weight of the second guess in the loss")
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--batch-tokens", type=int, default=16384)
@@ -132,7 +149,8 @@ def main(argv=None):
     torch.manual_seed(0)
     model = AutoModelForImageTextToText.from_pretrained(args.model, dtype=torch.bfloat16)
     text = model.model.language_model.to(device).eval().requires_grad_(False)
-    head = mtp_head.load_head(args.model, text.config).to(device).float()
+    head = mtp_head.load_head(args.init or args.model, text.config).to(device).float()
+    second = args.second_weight > 0
 
     epochs = [data.batches(train, args.batch_tokens, seed=e) for e in range(args.epochs)]
     total = sum(map(len, epochs))
@@ -154,14 +172,19 @@ def main(argv=None):
         log.write(json.dumps(row) + "\n")
         log.flush()
 
-    report(step=0, agreement=evaluate(text, head, held, device))
+    report(step=0, **evaluate(text, head, held, device, second))
     done, seen, kl_sum, agree_sum, count_sum = 0, 0, 0.0, 0, 0
     begin = time.time()
     for batch in (b for epoch in epochs for b in epoch):
         if done == total:
             break
-        kl, agree, count = step(text, head, batch, device)
-        (kl / count).backward()
+        guesses = step(text, head, batch, device, second)
+        kl, agree, count = guesses[0]
+        loss = kl / count
+        if second:
+            kl_two, _, count_two = guesses[1]
+            loss = loss + args.second_weight * kl_two / count_two
+        loss.backward()
         torch.nn.utils.clip_grad_norm_(head.parameters(), 1.0)
         optimizer.step()
         scheduler.step()
@@ -175,7 +198,7 @@ def main(argv=None):
                    tokens_per_s=round(seen / (time.time() - begin)))
             kl_sum, agree_sum, count_sum = 0.0, 0, 0
         if done % args.eval_every == 0 or done == total:
-            report(step=done, agreement=evaluate(text, head, held, device))
+            report(step=done, **evaluate(text, head, held, device, second))
             save(head, args.out / "mtp.safetensors")
 
 
