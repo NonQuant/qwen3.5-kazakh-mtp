@@ -2,7 +2,7 @@
 
 Giving ISSAI's `Qwen3.5-4B-Kazakh` back the multi-token-prediction (MTP) draft head that base Qwen3.5 ships with, retrained for Kazakh.
 
-Work in progress. No speed-up results yet. This is an independent project, not an official ISSAI release.
+Work in progress. Results so far are in [results/README.md](results/README.md). This is an independent project, not an official ISSAI release.
 
 ## Check the gap
 

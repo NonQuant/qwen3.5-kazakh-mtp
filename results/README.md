@@ -127,3 +127,74 @@ overshot it. English ran out of prompts (8,271) before its no-thinking budget. 1
 
 Parity test (`tests/test_head_parity.py`): our copy of the head, with the original Qwen3.5-4B weights, has 79.3%
 top-1 agreement with the main model on English, against 78.5% acceptance measured in vLLM. It passes.
+
+## Day 4: the trained head
+
+`scripts/04_train_mtp.py`: the transplanted head, 2 epochs (6,676 steps, about 4 hours), main model frozen.
+`scripts/run_day4.sh` then exports it (`05_export.py`) and reruns the checks. Config name `kazakh-trained-mtp2`.
+
+Top-1 agreement with the main model on held-out text (`rtx5090/day4/train_log.jsonl`), first guess only:
+
+| | kk | ru | en |
+|---|---|---|---|
+| copied head | 58.1% | 66.3% | 73.9% |
+| trained head | 78.2% | 78.5% | 76.1% |
+
+It gained 0.2 points or less over the last 1,200 steps.
+
+### Mean acceptance length, 2 draft tokens, default sampling (thinking off / on)
+
+| config | kk | ru | en |
+|---|---|---|---|
+| copied head (`kazakh-mtp2`) | 1.33 / 1.77 | 1.65 / 1.91 | 2.01 / 2.05 |
+| trained head | 1.76 / 2.01 | 1.92 / 2.04 | 1.99 / 2.05 |
+| original Qwen with its own head (`base-mtp2`) | 1.91 / 2.14 | 1.98 / 2.15 | 2.08 / 2.18 |
+
+With greedy sampling the trained head has kk 1.98 / 2.34, ru 2.09 / 2.33, en 2.16 / 2.32.
+
+The target is within 10% of original Qwen on English: 1.87 / 1.96. Kazakh with thinking off misses it, thinking on meets it.
+
+### Single-user speed-up over `kazakh` (thinking off / on)
+
+| head | kk | ru | en |
+|---|---|---|---|
+| copied | 0.92 / 1.26 | 1.14 / 1.30 | 1.36 / 1.37 |
+| trained | 1.30 / 1.43 | 1.32 / 1.37 | 1.33 / 1.37 |
+
+The Kazakh target is 1.3x. Thinking off is 1.2996, on the line, and was timed on 8 prompts whose acceptance length
+(1.85) is above that of all 200 (1.76).
+
+### Kazakh speed-up by number of users (thinking off / on), trained head
+
+| 1 | 4 | 16 | 32 |
+|---|---|---|---|
+| 1.30 / 1.43 | 1.15 / 1.30 | 1.43 / 1.36 | 1.08 / 1.08 |
+
+At 32 users the copied head was 0.81 / 0.94, slower than no speculation.
+
+### First guess against second guess
+
+Mean acceptance length with 1 draft token (`kazakh-trained-mtp1`, `base-mtp1`), default sampling:
+
+| config | kk off / on | ru off / on | en off / on |
+|---|---|---|---|
+| trained head | 1.54 / 1.66 | 1.62 / 1.67 | 1.66 / 1.68 |
+| original Qwen | 1.60 / 1.70 | 1.63 / 1.70 | 1.69 / 1.72 |
+
+From this and the 2-token runs, on Kazakh with thinking off the second guess is accepted after an accepted first one
+about 42% of the time, against 51% for original Qwen. The first guess is 54% against 60%. Training covered only the first.
+
+### Exactness and KazMMLU
+
+`rtx5090/day4/exactness.csv`: 800 of 800 pass (38 identical, 762 near ties).
+
+`rtx5090/day4/kazmmlu.csv`, answers changed against the first run without speculation:
+
+| sampling | run | accuracy | changed |
+|---|---|---|---|
+| greedy | without speculation | 66.43 | |
+| greedy | without speculation, again | 66.51 | 742 |
+| greedy | with speculation | 67.09 | 798 |
+| default | without speculation | 63.46 | |
+| default | without speculation, again | 63.17 | 2017 |
+| default | with speculation | 63.55 | 1950 |

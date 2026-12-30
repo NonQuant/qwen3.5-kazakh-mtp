@@ -58,6 +58,7 @@ CONFIGS = {
     "kazakh-ngram2": (KAZAKH, ngram(2)),
     "kazakh-ngram3": (KAZAKH, ngram(3)),
     "kazakh-mtp2": (TRANSPLANT, mtp(2)),
+    "kazakh-trained-mtp1": (TRAINED, mtp(1)),
     "kazakh-trained-mtp2": (TRAINED, mtp(2)),
 }
 LANGUAGES = ("kk", "ru", "en")

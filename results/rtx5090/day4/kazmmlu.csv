@@ -1,0 +1,13 @@
+sampling,language,questions,a,b,accuracy_a,accuracy_b,answers_changed,right_to_wrong,wrong_to_right,no_answer_a,no_answer_b,acceptance_length_b
+default,Kazakh,2167,plain,plain_again,60.82,61.51,661,212,227,381,378,
+default,Kazakh,2167,plain,speculation,60.82,62.48,663,211,247,381,389,1.994
+default,Russian,4743,plain,plain_again,64.66,63.93,1356,453,418,557,601,
+default,Russian,4743,plain,speculation,64.66,64.03,1287,417,387,557,620,1.994
+default,all,6910,plain,plain_again,63.46,63.17,2017,665,645,938,979,
+default,all,6910,plain,speculation,63.46,63.55,1950,628,634,938,1009,1.994
+greedy,Kazakh,2167,plain,plain_again,65.3,65.44,268,82,85,284,279,
+greedy,Kazakh,2167,plain,speculation,65.3,65.81,286,87,98,284,288,2.179
+greedy,Russian,4743,plain,plain_again,66.94,67.0,474,136,139,461,466,
+greedy,Russian,4743,plain,speculation,66.94,67.68,512,129,164,461,455,2.179
+greedy,all,6910,plain,plain_again,66.43,66.51,742,218,224,745,745,
+greedy,all,6910,plain,speculation,66.43,67.09,798,216,262,745,743,2.179
