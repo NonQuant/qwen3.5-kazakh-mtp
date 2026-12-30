@@ -265,3 +265,21 @@ Both miss 1.3x. The other one-user figures, here and above, are still from 8 pro
 | default | without speculation | 63.01 | |
 | default | without speculation, again | 62.82 | 2042 |
 | default | with speculation | 63.17 | 1946 |
+
+### Is the text with speculation any worse?
+
+`scripts/07_score.py` writes every prompt's greedy answer without and with speculation (400 prompts, thinking off and
+on, at most 512 tokens, 16 at a time). The model without speculation then scores every token of both
+(`rtx5090/second-guess/scoring.csv`). The gap is how far a token's logprob is below the best one at its position.
+
+| text written | thinking | tokens scored | top choice | gap over 0.25 | largest gap |
+|---|---|---|---|---|---|
+| without speculation | off | 173,821 | 99.43% | 0.0052% | 0.50 |
+| with speculation | off | 172,318 | 99.42% | 0.0041% | 0.375 |
+| without speculation | on | 204,800 | 99.63% | 0.0010% | 0.375 |
+| with speculation | on | 204,800 | 99.64% | 0.0015% | 0.375 |
+
+No token in either text has a gap over 1. So the model judges the text written with speculation the same as its own:
+the outputs differ only in which of nearly tied tokens got picked. This covers greedy decoding, the first 512 tokens
+and these prompts. It does not measure whether the model's answers are good, only that speculation does not make them
+worse.
