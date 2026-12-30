@@ -279,7 +279,7 @@ on, at most 512 tokens, 16 at a time). The model without speculation then scores
 | without speculation | on | 204,800 | 99.63% | 0.0010% | 0.375 |
 | with speculation | on | 204,800 | 99.64% | 0.0015% | 0.375 |
 
-No token in either text has a gap over 1. So the model judges the text written with speculation the same as its own:
+753 of the 800 pairs of answers differ. No token in either text has a gap over 1. So the model judges the text written with speculation the same as its own:
 the outputs differ only in which of nearly tied tokens got picked. This covers greedy decoding, the first 512 tokens
 and these prompts. It does not measure whether the model's answers are good, only that speculation does not make them
 worse.
