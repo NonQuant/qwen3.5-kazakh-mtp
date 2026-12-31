@@ -27,7 +27,7 @@ CHARTED = ("copied head", "trained head", "original Qwen, own head")
 COLORS = {"copied head": "#f47230", "trained head": "#257de0",
           "original Qwen, own head": "#00b894"}
 # Draft tokens are ordered, so one hue from light to dark.
-DRAFTS = {1: "#8fbcf0", 2: "#257de0", 3: "#123f73"}
+DRAFTS = {1: "#7fb2ee", 2: "#257de0", 3: "#123f73"}
 
 
 def read(path):
@@ -122,7 +122,10 @@ def bars(plt, path, title, value, targets):
                 [h or 0 for h in heights], width, label=label,
                 color=COLORS[label], edgecolor="white", linewidth=1.5,
             )
-            axis.bar_label(drawn, fmt="%.2f", fontsize=7, padding=2, color="#191919")
+            # A white box keeps a number readable where the target line crosses it.
+            for text in axis.bar_label(drawn, fmt="%.2f", fontsize=7, padding=2, color="#191919"):
+                text.set_bbox({"facecolor": "white", "edgecolor": "none", "pad": 0.5})
+                text.set_zorder(4)
         axis.hlines(targets[thinking], -0.45, 0.45, color="#191919", linewidth=1,
                     linestyles="dashed", label="Kazakh target")
         axis.set_xticks(range(len(LANGUAGES)), [NAMES[lang] for lang in LANGUAGES])

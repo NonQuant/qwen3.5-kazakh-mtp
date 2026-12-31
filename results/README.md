@@ -283,3 +283,12 @@ on, at most 512 tokens, 16 at a time). The model without speculation then scores
 the outputs differ only in which of nearly tied tokens got picked. This covers greedy decoding, the first 512 tokens
 and these prompts. It does not measure whether the model's answers are good, only that speculation does not make them
 worse.
+
+## Day 5: ablations
+
+`scripts/run_day5.sh`, released head (`kazakh-two-mtp1/2/3`). `scripts/06_plots.py` makes [tables.md](tables.md) and
+[plots/](plots/) from `rtx5090/baselines.csv`, `rtx5090/one-user/` and `rtx5090/users/`. One user is now timed on every
+prompt for all configs, and the users sweep uses all 200 Kazakh prompts in every cell. These replace the 8 to 64 prompt
+figures above where they differ, for example 1.05x instead of 1.10x at 32 users with thinking off.
+
+3 draft tokens, mean acceptance length (thinking off / on): kk 1.95 / 2.28, ru 2.22 / 2.33, en 2.22 / 2.33.

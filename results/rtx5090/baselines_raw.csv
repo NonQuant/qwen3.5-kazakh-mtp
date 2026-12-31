@@ -624,3 +624,9 @@ accept,kazakh-two-mtp1,ru,off,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeF
 accept,kazakh-two-mtp1,ru,on,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,188997,49.2,3841.4,135.6,42.01,71.08,12.37,14.85,7.37,0.7,112890,76052,67.37,1.674,2.17
 accept,kazakh-two-mtp1,en,off,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,42222,10.28,4106.75,150.01,37.1,65.47,11.07,13.64,6.67,0.64,25389,16773,66.06,1.661,1.213
 accept,kazakh-two-mtp1,en,on,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,174846,45.57,3836.97,137.55,41.28,68.54,12.34,14.8,7.27,0.36,104425,70368,67.39,1.674,1.213
+accept,kazakh-two-mtp3,kk,off,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,200,86499,26.2,3300.98,111.14,54.44,78.56,17.14,20.07,9.0,0.615,133425,42020,31.49,1.945,1.738
+accept,kazakh-two-mtp3,kk,on,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,200,379891,103.08,3685.27,121.56,59.44,63.36,18.76,21.75,8.23,0.56,499665,213341,42.7,2.281,1.738
+accept,kazakh-two-mtp3,ru,off,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,46037,12.49,3685.99,131.07,55.92,67.57,17.1,20.12,7.63,0.77,62298,25271,40.56,2.217,2.17
+accept,kazakh-two-mtp3,ru,on,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,190068,51.17,3714.34,126.42,60.18,74.71,18.49,21.6,7.91,0.7,244830,108445,44.29,2.329,2.17
+accept,kazakh-two-mtp3,en,off,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,42291,11.85,3568.6,128.53,56.26,71.29,17.12,20.09,7.78,0.65,57198,23236,40.62,2.219,1.213
+accept,kazakh-two-mtp3,en,on,default,32,1,checkpoints/kazakh-mtp-two,NVIDIA GeForce RTX 5090,100,173615,48.22,3600.31,127.93,59.73,69.21,18.51,21.53,7.82,0.36,224031,98941,44.16,2.325,1.213
