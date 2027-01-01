@@ -1,5 +1,8 @@
 # Giving Qwen3.5-4B-Kazakh its draft head back
 
+The trained model is on Hugging Face:
+[NonQuant/Qwen3.5-4B-Kazakh-MTP](https://huggingface.co/NonQuant/Qwen3.5-4B-Kazakh-MTP).
+
 ## The gap
 
 `Qwen3.5-4B` ships 15 `mtp.*` tensors: a one-layer head that guesses the next tokens so that the main model can check
@@ -83,7 +86,6 @@ Two checks on whether the different text is worse:
 - The gain does not survive heavy load.
 - Only the 4B model, BF16, one GPU and one engine were measured.
 - The speed tables are one run per cell. Earlier repeated runs mostly agreed within 5%.
-- The weights are not published.
 
 ## Reproducing
 

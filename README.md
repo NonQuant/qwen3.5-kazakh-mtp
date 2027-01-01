@@ -33,10 +33,11 @@ More detail is in the [write-up](docs/writeup.md) and in the [full results](resu
 
 ## Quick start
 
-The trained weights are not published, so build them first (see below). Then, with the environment active:
+The trained model is on Hugging Face as
+[NonQuant/Qwen3.5-4B-Kazakh-MTP](https://huggingface.co/NonQuant/Qwen3.5-4B-Kazakh-MTP). With vLLM 0.36.0 installed:
 
 ```bash
-vllm serve checkpoints/kazakh-mtp-two --language-model-only --max-model-len 4096 --speculative-config '{"method":"mtp","num_speculative_tokens":2}'
+vllm serve NonQuant/Qwen3.5-4B-Kazakh-MTP --language-model-only --max-model-len 4096 --speculative-config '{"method":"mtp","num_speculative_tokens":2}'
 ```
 
 Use 2 draft tokens. With thinking off and about 32 users or more, use 1. At about 64 users, leave
